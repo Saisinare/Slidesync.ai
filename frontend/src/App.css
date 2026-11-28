@@ -1815,3 +1815,12 @@ body {
 .btn-primary { background: linear-gradient(180deg, #ff6a2c, var(--accent)); box-shadow: 0 6px 22px rgba(255, 91, 31, 0.3), inset 0 1px 0 rgba(255,255,255,0.22); }
 h1, h2, h3, .brand-text { font-family: var(--font-head); letter-spacing: -0.02em; }
 .brand-text .brand-dot { color: var(--accent); }
+
+/* ── Slidesync.ai logo (mark + wordmark) ── */
+.ss-logo { display: inline-flex; align-items: center; gap: calc(var(--ss-logo) * 0.32); line-height: 1; }
+.ss-logo-mark { flex: none; border-radius: calc(var(--ss-logo) * 0.25); box-shadow: 0 4px 16px rgba(255, 91, 31, 0.35); }
+.ss-logo-word { font-family: var(--font-head); font-weight: 700; letter-spacing: -0.03em; color: #f4ede8; font-size: calc(var(--ss-logo) * 0.66); }
+.ss-logo-dot { color: var(--accent, #ff5b1f); }
+.ss-logo.small .ss-logo-mark { box-shadow: none; }
+.brand-home { background: none; border: 0; padding: 0; cursor: pointer; display: inline-flex; }
+.brand-home:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: 8px; }

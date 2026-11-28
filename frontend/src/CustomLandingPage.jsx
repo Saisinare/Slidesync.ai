@@ -1,5 +1,6 @@
 import { useRef, useState } from 'react';
-import { ArrowRight, AudioLines, ChevronDown, FileUp, Code2, Loader2, Mic2, Share2, Sparkles, Wand2, Zap } from 'lucide-react';
+import { ArrowRight, AudioLines, ChevronDown, FileUp, Code2, Loader2, Share2, Sparkles, Wand2, Zap } from 'lucide-react';
+import Logo from './Logo';
 import './landing.css';
 
 const SAMPLES = [
@@ -36,9 +37,8 @@ export default function CustomLandingPage({ onGetStarted, onUpload, loading, err
   return (
     <div className="lx">
       <nav className="lx-nav">
-        <a className="lx-brand" href="/">
-          <span className="lx-mark" aria-hidden="true"><Mic2 size={16} /></span>
-          <span>slidesync<span className="lx-dot">.ai</span></span>
+        <a className="lx-brand" href="/" aria-label="Slidesync.ai home">
+          <Logo size={34} />
         </a>
         <div className="lx-links">
           <a href="#how">How it works</a>
@@ -120,7 +120,7 @@ export default function CustomLandingPage({ onGetStarted, onUpload, loading, err
       </section>
 
       <footer className="lx-foot">
-        <span className="lx-brand small"><span className="lx-mark" aria-hidden="true"><Mic2 size={13} /></span><span>slidesync<span className="lx-dot">.ai</span></span></span>
+        <Logo size={24} className="small" />
         <span>Kokoro-82M voice · Groq scripts · open source</span>
         <a href="https://github.com/Saisinare/Slidesync.ai" target="_blank" rel="noreferrer"><Code2 size={16} /> GitHub</a>
       </footer>

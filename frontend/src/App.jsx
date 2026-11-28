@@ -9,6 +9,7 @@ import {
 import './App.css';
 import CustomLandingPage from './CustomLandingPage';
 import { makeVoice } from './browserVoice';
+import Logo from './Logo';
 
 // Same origin in production (FastAPI serves this app); Vite proxies /api and /static in dev.
 const API_URL = '/api';
@@ -264,7 +265,7 @@ function App() {
         {/* Left: Brand + Project */}
         <div className="topbar-left">
           <div className="topbar-brand">
-            <span className="brand-text">slidesync<span className="brand-dot">.ai</span></span>
+            <button className="brand-home" onClick={() => setActiveTab('home')} aria-label="Slidesync.ai home"><Logo size={26} /></button>
           </div>
           {slides.length > 0 && (
             <div className="topbar-breadcrumb">

@@ -10,7 +10,7 @@ import textwrap
 from PIL import Image, ImageDraw, ImageFont
 
 W, H = 1280, 720
-BG, INK, MUTED, ACCENT = (250, 250, 249), (20, 20, 20), (95, 95, 95), (99, 102, 241)
+BG, INK, MUTED, ACCENT = (250, 250, 249), (20, 20, 20), (95, 95, 95), (255, 91, 31)   # brand orange
 FONT_DIRS = ["/usr/share/fonts/truetype/dejavu", "C:/Windows/Fonts"]
 
 

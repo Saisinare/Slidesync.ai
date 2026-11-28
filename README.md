@@ -1,3 +1,7 @@
+<p align="center"><img src="docs/banner.png" alt="Slidesync.ai: narrate your slides in minutes" width="100%" /></p>
+
+<p align="center"><a href="https://slidesync-84ot.onrender.com"><b>▶ Live demo: slidesync-84ot.onrender.com</b></a><br/><sub>Free hosting: if it has been idle, the first load takes about a minute.</sub></p>
+
 # Slidesync.ai
 
 **Slidesync.ai** is an interactive web application that transforms your static PowerPoint presentations into professional, narrated audio experiences in seconds.
