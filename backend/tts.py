@@ -27,14 +27,29 @@ _run_lock = threading.Semaphore(int(os.getenv("TTS_CONCURRENCY", "1")))   # keep
 
 
 def download_models():
+    """Fetch the model files once. Each download is checked against Content-Length, so a
+    cut-off transfer is retried instead of leaving a broken file behind."""
     MODEL_DIR.mkdir(parents=True, exist_ok=True)
     for name in (MODEL_FILE, VOICES_FILE):
         dest = MODEL_DIR / name
-        if not dest.exists():
-            print(f"Downloading {name} ...")
+        if dest.exists():
+            continue
+        for attempt in range(4):
+            print(f"Downloading {name} (attempt {attempt + 1}) ...")
             tmp = dest.with_suffix(".part")
-            urllib.request.urlretrieve(MODEL_URL + name, tmp)
-            tmp.rename(dest)
+            try:
+                with urllib.request.urlopen(MODEL_URL + name, timeout=120) as r, open(tmp, "wb") as f:
+                    expected = int(r.headers.get("Content-Length") or 0)
+                    shutil.copyfileobj(r, f, 1 << 20)
+                if expected and tmp.stat().st_size != expected:
+                    raise IOError(f"got {tmp.stat().st_size} of {expected} bytes")
+                tmp.rename(dest)
+                break
+            except Exception as e:  # noqa: BLE001
+                print(f"  failed: {e}")
+                tmp.unlink(missing_ok=True)
+        else:
+            raise RuntimeError(f"Could not download {name}")
 
 
 def _load():
