@@ -9,7 +9,9 @@ import {
 import './App.css';
 import CustomLandingPage from './CustomLandingPage';
 
-const API_URL = 'http://localhost:8000/api';
+// Same origin in production (FastAPI serves this app); Vite proxies /api and /static in dev.
+const API_URL = '/api';
+axios.defaults.withCredentials = true;
 
 function App() {
   const [file, setFile] = useState(null);
@@ -210,11 +212,13 @@ function App() {
     setLoading(true);
     setError(null);
     try {
-      const res = await axios.post(`${API_URL}/synthesize`, { ssml: script }, { responseType: 'blob' });
-      const audioUrl = URL.createObjectURL(res.data);
-      setAudioUrls(prev => ({...prev, [slideIndex]: audioUrl}));
+      const res = await axios.post(`${API_URL}/synthesize`, { ssml: script });
+      const audioUrl = res.data.audio_url;
+      const next = {...audioUrls, [slideIndex]: audioUrl};
+      setAudioUrls(next);
+      saveProject(file?.name, slides, scripts, next);
     } catch (err) {
-      setError('Failed to synthesize audio.');
+      setError(err.response?.data?.detail || 'Failed to synthesize audio.');
     } finally {
       setLoading(false);
     }
@@ -226,12 +230,15 @@ function App() {
     for (let i = 0; i < slides.length; i++) {
         if (!newAudioUrls[i] && scripts[i]) {
             try {
-                const res = await axios.post(`${API_URL}/synthesize`, { ssml: scripts[i] }, { responseType: 'blob' });
-                newAudioUrls[i] = URL.createObjectURL(res.data);
+                const res = await axios.post(`${API_URL}/synthesize`, { ssml: scripts[i] });
+                newAudioUrls[i] = res.data.audio_url;
                 setAudioUrls(prev => ({...prev, [i]: newAudioUrls[i]}));
-            } catch(e) {}
+            } catch(e) {
+                setError(e.response?.data?.detail || 'Some slides could not be voiced.');
+            }
         }
     }
+    saveProject(file?.name, slides, scripts, newAudioUrls);
     setIsSynthesizingAll(false);
     setCurrentSlideIndex(0);
     setIsPresenting(true);

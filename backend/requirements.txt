@@ -2,9 +2,12 @@ fastapi
 uvicorn
 python-multipart
 python-pptx
-azure-cognitiveservices-speech
-python-pptx
-groq
 python-dotenv
-aspose-slides
 sqlalchemy
+pillow
+groq
+# free, keyless text-to-speech (Kokoro-82M via ONNX Runtime)
+kokoro-onnx>=0.4
+numpy
+# optional, local only: real slide renders (adds a watermark on the free edition)
+# aspose-slides

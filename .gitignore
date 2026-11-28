@@ -63,3 +63,8 @@ Thumbs.db
 # Slides
 backend/static/slides/
 tts_history.db
+
+# Kokoro model files and generated audio
+backend/models/
+backend/static/audio/
+backend/dummy_out/

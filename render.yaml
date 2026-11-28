@@ -1,0 +1,17 @@
+# Render Blueprint: New -> Blueprint -> pick this repo. Free plan, built from the Dockerfile.
+services:
+  - type: web
+    name: slidesync
+    runtime: docker
+    plan: free
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      - key: GROQ_API_KEY            # optional: AI-written narration. Without it, speaker notes are read.
+        sync: false
+      - key: KOKORO_VOICE            # any Kokoro voice, e.g. af_heart, af_bella, am_michael, bf_emma
+        value: af_heart
+      - key: LIMIT_SCRIPTS_PER_HOUR  # per visitor IP, protects your Groq quota
+        value: "150"
+      - key: LIMIT_AUDIO_PER_HOUR
+        value: "80"
