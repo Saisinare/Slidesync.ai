@@ -61,8 +61,17 @@ def _load():
             if os.getenv("TTS_ENGINE", "kokoro") != "kokoro":
                 raise RuntimeError("Kokoro disabled by TTS_ENGINE")
             download_models()
+            import onnxruntime as ort
             from kokoro_onnx import Kokoro
-            _kokoro = Kokoro(str(MODEL_DIR / MODEL_FILE), str(MODEL_DIR / VOICES_FILE))
+            # Small, flat memory for a 512 MB instance: one thread, no arena, no pattern cache.
+            opts = ort.SessionOptions()
+            opts.intra_op_num_threads = int(os.getenv("TTS_THREADS", "1"))
+            opts.inter_op_num_threads = 1
+            opts.enable_cpu_mem_arena = False
+            opts.enable_mem_pattern = False
+            sess = ort.InferenceSession(str(MODEL_DIR / MODEL_FILE), sess_options=opts,
+                                        providers=["CPUExecutionProvider"])
+            _kokoro = Kokoro.from_session(sess, str(MODEL_DIR / VOICES_FILE))
         except Exception as e:  # noqa: BLE001 - fall back to espeak-ng
             _kokoro_error = f"{type(e).__name__}: {e}"
             print("Kokoro unavailable, using espeak-ng:", _kokoro_error)

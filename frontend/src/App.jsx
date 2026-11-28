@@ -8,6 +8,7 @@ import {
 } from 'lucide-react';
 import './App.css';
 import CustomLandingPage from './CustomLandingPage';
+import { makeVoice } from './browserVoice';
 
 // Same origin in production (FastAPI serves this app); Vite proxies /api and /static in dev.
 const API_URL = '/api';
@@ -212,8 +213,7 @@ function App() {
     setLoading(true);
     setError(null);
     try {
-      const res = await axios.post(`${API_URL}/synthesize`, { ssml: script });
-      const audioUrl = res.data.audio_url;
+      const audioUrl = await makeVoice(API_URL, script);
       const next = {...audioUrls, [slideIndex]: audioUrl};
       setAudioUrls(next);
       saveProject(file?.name, slides, scripts, next);
@@ -230,8 +230,7 @@ function App() {
     for (let i = 0; i < slides.length; i++) {
         if (!newAudioUrls[i] && scripts[i]) {
             try {
-                const res = await axios.post(`${API_URL}/synthesize`, { ssml: scripts[i] });
-                newAudioUrls[i] = res.data.audio_url;
+                newAudioUrls[i] = await makeVoice(API_URL, scripts[i]);
                 setAudioUrls(prev => ({...prev, [i]: newAudioUrls[i]}));
             } catch(e) {
                 setError(e.response?.data?.detail || 'Some slides could not be voiced.');

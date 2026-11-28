@@ -263,6 +263,21 @@ async def synthesize_audio(req: AudioRequest, request: Request, response: Respon
     return {"audio_url": f"/static/audio/{name}", "engine": engine_used}
 
 
+@app.post("/api/audio")
+async def save_audio(request: Request, response: Response, file: UploadFile = File(...)):
+    """Store a WAV the browser voiced itself (Kokoro in the browser), so share links can play it."""
+    owner_id(request, response)
+    rate_limit(request, "audio")
+    data = await file.read(10 * 1024 * 1024 + 1)
+    if len(data) > 10 * 1024 * 1024:
+        raise HTTPException(413, "Audio clip is too large.")
+    if data[:4] != b"RIFF" or data[8:12] != b"WAVE":
+        raise HTTPException(400, "Expected a WAV file.")
+    name = f"{uuid.uuid4().hex}.wav"
+    (AUDIO_DIR / name).write_bytes(data)
+    return {"audio_url": f"/static/audio/{name}", "engine": "kokoro (browser)"}
+
+
 @app.get("/api/history")
 async def get_history(request: Request, response: Response):
     oid = owner_id(request, response)
