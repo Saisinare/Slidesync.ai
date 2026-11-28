@@ -73,6 +73,8 @@ def render_all(pptx_path, prs, out_dir):
     """Write slide_N.png for every slide; returns the set of slide numbers that have an image."""
     done = set()
     try:
+        if os.getenv("USE_ASPOSE", "0") != "1":   # opt-in: the free edition stamps a watermark
+            raise ImportError("aspose disabled")
         import aspose.slides as slides  # optional
         with slides.Presentation(os.path.abspath(pptx_path)) as presentation:
             for idx, s in enumerate(presentation.slides):

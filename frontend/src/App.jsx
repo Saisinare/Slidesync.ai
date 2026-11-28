@@ -129,7 +129,7 @@ function App() {
   };
 
   const handleFileUpload = async (e) => {
-    const selectedFile = e.target.files?.[0] || e;
+    const selectedFile = e?.target?.files?.[0] || (e instanceof File ? e : null);
     if (!selectedFile) return;
     
     setFile(selectedFile);
@@ -254,7 +254,7 @@ function App() {
   const readingSecs = Math.round((wordCount / 150 - readingMins) * 60);
 
   if (activeTab === 'home') {
-    return <CustomLandingPage onGetStarted={() => setActiveTab('history')} />;
+    return <CustomLandingPage onGetStarted={() => setActiveTab('history')} onUpload={handleFileUpload} loading={loading} error={error} />;
   }
 
   return (
@@ -264,7 +264,7 @@ function App() {
         {/* Left: Brand + Project */}
         <div className="topbar-left">
           <div className="topbar-brand">
-            <span className="brand-text">Neural Voice</span>
+            <span className="brand-text">slidesync<span className="brand-dot">.ai</span></span>
           </div>
           {slides.length > 0 && (
             <div className="topbar-breadcrumb">
