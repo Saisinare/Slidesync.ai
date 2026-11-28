@@ -2,7 +2,9 @@
 FROM node:22-alpine AS web
 WORKDIR /web
 COPY frontend/package.json frontend/package-lock.json ./
-RUN npm ci --no-audit --no-fund
+# --ignore-scripts: kokoro-js pulls in onnxruntime-node, whose install script downloads
+# CUDA binaries (and fails). The browser bundle only uses onnxruntime-web, so skip it.
+RUN npm ci --no-audit --no-fund --ignore-scripts
 COPY frontend/ ./
 RUN npm run build
 
